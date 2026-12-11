@@ -10,7 +10,9 @@
     "build": "tsc -p .",
     "start": "node dist/server.js",
     "test": "vitest run --reporter=basic",
-    "test:e2e": "node scripts/mcp-e2e.mjs"
+    "test:e2e": "node scripts/mcp-e2e.mjs",
+    "guardian": "node scripts/guardian.mjs",
+    "onboard": "node scripts/stripe-onboard.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

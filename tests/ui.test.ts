@@ -150,6 +150,14 @@ describe("landing page MCP section", () => {
     for (const t of MCP_TOOLS) expect(html).toContain(t);
   });
 
+  it("brands itself as open source and points at the hosted power tier", () => {
+    expect(html).toContain("open source");
+    expect(html).toContain("MIT licensed");
+    expect(html).toContain("https://github.com/realityinspector/baton-agent-relay");
+    expect(html.toLowerCase()).toContain("hosted");
+    expect(html).toContain("power");
+  });
+
   it("keeps everything the existing suite asserts", () => {
     expect(html).toContain('<svg class="diagram"');
     expect(html).toContain("Baton relay");

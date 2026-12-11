@@ -384,6 +384,17 @@ export function createApp(store: Store = makeStore()) {
   app.post("/r/:slug/tokens", async (req, res) => {
     const slug = req.params.slug;
     if (!(await requireMasterSecret(req, res, slug))) return;
+    const maxUsers = Number(process.env.BATON_MAX_USERS_PER_ROOM || 0);
+    if (maxUsers > 0) {
+      const current = await store.listUserTokens(slug);
+      if (current.length >= maxUsers) {
+        return res.status(403).json({
+          error: "room_full",
+          maxUsers,
+          hint: `this room allows at most ${maxUsers} active users; revoke one first`,
+        });
+      }
+    }
     const label = String((req.body || {}).label || req.query.label || "").slice(0, 64);
     const token = "u_" + crypto.randomBytes(24).toString("base64url");
     const handle = "h_" + crypto.randomBytes(6).toString("hex");
@@ -426,6 +437,28 @@ export function createApp(store: Store = makeStore()) {
     const ok = await store.revokeUserToken(slug, req.params.token);
     if (!ok) return res.status(404).json({ error: "token_not_found" });
     res.json({ ok: true, revoked: req.params.token.slice(0, 8) + "…" });
+  });
+
+  // Self-serve identity lookup: a per-user token learns its own label and
+  // join-order number (rank by mint time among currently active tokens)
+  // without needing the master secret, so numbered rosters don't require the
+  // owner in the loop for every new joiner.
+  app.get("/r/:slug/whoami", async (req, res) => {
+    const ctx = await loadRoom(req, res); if (!ctx) return;
+    const auth = req.header("authorization") || "";
+    const m = /^Bearer\s+(.+)$/i.exec(auth);
+    const presented = m ? m[1] : "";
+    const rec = (await store.getUserToken(ctx.slug, presented))
+      || (await store.getUserToken(ctx.slug, sha256hex(presented)));
+    if (!rec) {
+      return res.status(404).json({
+        error: "not_a_per_user_token",
+        hint: "whoami works with a per-user token (u_…), not the master secret",
+      });
+    }
+    const active = (await store.listUserTokens(ctx.slug)).sort((a, b) => a.createdAt - b.createdAt);
+    const joinNumber = active.findIndex(t => t.handle === rec.handle) + 1;
+    res.json({ slug: ctx.slug, label: rec.label, handle: rec.handle, joinNumber, totalActiveUsers: active.length });
   });
 
   // --- owner-blind onboarding via single-use claim codes ---

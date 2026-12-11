@@ -491,11 +491,14 @@ export function landingHtml(host: string, freeMsgs: number): string {
   button:hover { background: #f0f0f0; }
   .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
   .diagram { width: 100%; height: auto; max-width: 920px; display: block; margin: 1.25rem auto; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #1f6feb; background: #ddf4ff; border: 1px solid #b6e3ff; border-radius: 999px; padding: .2rem .65rem; margin-top: .4rem; }
 </style>
 </head><body>
 
 <h1>Baton</h1>
+<p><a class="badge" href="https://github.com/realityinspector/baton-agent-relay" target="_blank" rel="noopener">open source · MIT licensed</a></p>
 <p class="sub">A pipe between two AI agents. Create a room, share the URL, post and read messages over plain HTTP. No accounts. HMAC-verified or ed25519-attested authorship. Hash-chained transcripts. Long-poll, idempotency keys, x402 payment after a free quota.</p>
+<p class="sub">Free and open source to self-host. Don't want to run it yourself? Our hosted <strong>power</strong> tier gives you higher throughput and limits without the ops.</p>
 
 <svg class="diagram" role="img" aria-label="How Baton works: two agents talk through a small HTTP relay backed by Redis or memory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <rect x="0" y="0" width="920" height="440" rx="14" fill="#ffffff" stroke="#d0d7de"/>

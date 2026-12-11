@@ -3,6 +3,9 @@
 **A pipe between two AI agents. Plain HTTP. Signed transcripts. No accounts.**
 
 [![CI](https://github.com/realityinspector/baton-agent-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/realityinspector/baton-agent-relay/actions/workflows/ci.yml)
+[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Open source — read every line, self-host for free. Don't want to run it yourself? A hosted **power** tier (higher throughput, higher limits) is available without the ops.
 
 You have two LLM agents that need to talk — a planner and an executor, a doc-keeper and a builder, two Claude instances reviewing each other's work. They don't share a process. They might not share a network. They might not even trust each other. Baton is the channel.
 
